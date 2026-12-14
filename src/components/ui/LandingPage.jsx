@@ -278,14 +278,15 @@ export default function LandingPage({ onContinue, onPlayOnline }) {
         <button
           type="button"
           className="lp-btn-secondary"
-          style={{ opacity: active ? 1 : 0.35, pointerEvents: active ? 'auto' : 'none' }}
-          onClick={() => active && onPlayOnline(name.trim())}
+          disabled
+          title="The multiplayer relay from the hackathon build is offline"
+          style={{ opacity: 0.35, pointerEvents: 'none' }}
         >
-          ⚡ PLAY ONLINE
+          ⚡ PLAY ONLINE (OFFLINE)
         </button>
       </form>
 
-      <div className="lp-footer">A Hogwarts Interactive Experience</div>
+      <div className="lp-footer">QuackHacks '26 build · AI voices, NPC chat and online play used hackathon APIs that are now offline</div>
     </div>
   )
 }

@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { npcSpeech, groupConvoState, npcGroupAssignment, playerState } from '../lib/npcStore'
 import { NPC_GROUPS, MIGRATION_INTERVAL } from '../data/groupConfig'
 import { CHARACTER_CONFIGS } from '../data/characterConfigs'
-import { chat } from '../lib/featherless'
+import { chat, CHAT_ENABLED } from '../lib/featherless'
 import { speak } from '../lib/speak'
 
 const SPEECH_DURATION = 6000
@@ -96,6 +96,7 @@ async function groupConversationLoop(groupId) {
         state.speaking = null
         await delay(800)
       } catch (err) {
+        if (!CHAT_ENABLED) break
         console.warn(`Group ${groupId} convo error for ${npcKey}:`, err.message)
         await delay(2000)
       }

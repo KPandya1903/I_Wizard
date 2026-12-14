@@ -1,7 +1,10 @@
 // ElevenLabs TTS + browser Speech Recognition
 
-const ELEVENLABS_API_KEY = import.meta.env.VITE_ELEVENLABS_API_KEY
-const OPPONENT_VOICE_ID = import.meta.env.VITE_ELEVENLABS_VOICE_ID
+// Hackathon build: the ElevenLabs key was read from a VITE_ env var, which Vite bakes into the
+// public bundle. It is disabled so no key ships to the browser; speak() falls back to the
+// browser's built-in speech synthesis. Re-enable only behind a server-side proxy.
+const ELEVENLABS_API_KEY = undefined
+const OPPONENT_VOICE_ID = undefined
 const ELEVENLABS_URL = 'https://api.elevenlabs.io/v1/text-to-speech'
 
 // ElevenLabs pre-made voice IDs — each character gets a distinct voice

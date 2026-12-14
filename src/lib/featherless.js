@@ -1,8 +1,12 @@
 const API_URL = 'https://api.featherless.ai/v1/chat/completions'
-const API_KEY = import.meta.env.VITE_FEATHERLESS_API_KEY
+// Hackathon build: the Featherless key was a VITE_ env var baked into the public bundle.
+// Disabled so no key ships to the browser. Re-enable only behind a server-side proxy.
+const API_KEY = undefined
+export const CHAT_ENABLED = Boolean(API_KEY)
 const MODEL = 'meta-llama/Meta-Llama-3.1-8B-Instruct'
 
 export async function chat(messages) {
+  if (!CHAT_ENABLED) throw new Error('NPC chat is offline in this build')
   const res = await fetch(API_URL, {
     method: 'POST',
     headers: {

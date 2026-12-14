@@ -242,7 +242,7 @@ export default function App() {
   if (screen === 'multiplayer-duel') {
     return (
       <>
-        <Leva collapsed />
+        <Leva collapsed hidden={import.meta.env.PROD} />
         <Scene
           selectedCharacter={selectedCharacter}
           onNearbyGroupChange={handleNearbyGroupChange}
@@ -266,7 +266,7 @@ export default function App() {
 
   return (
     <>
-      <Leva collapsed />
+      <Leva collapsed hidden={import.meta.env.PROD} />
       <Scene
         selectedCharacter={selectedCharacter}
         onNearbyGroupChange={handleNearbyGroupChange}
